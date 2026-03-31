@@ -12,7 +12,7 @@
     <div class="container">
         <h1>Welcome, <%= session.getAttribute("username") %>!</h1>              <!-- // Get the username from the session -->
         <p>We're delighted to have you on our platform.</p>
-        you can <a href="logout.jsp">LOGOUT</a> securely.
+        you can <a href="logout">LOGOUT</a> securely.
     </div>
 
 </body>
