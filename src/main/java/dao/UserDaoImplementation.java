@@ -35,4 +35,29 @@ public class UserDaoImplementation implements UserDao {                         
             return false;                           // We return false here because suppose if any exception occurs inside try block then try block stop their execution and catch block started execution. So we treat it as invalid user (safe fallback) and return false here.
         }
     }
+
+    @Override
+    public boolean addUser(User user) {
+
+        String sqlQuery = "INSERT INTO users (user_name, email, password) values (?, ?, ?)";                  // SQL query with placeholders (?) for parameters to prevent SQL Injection and allow dynamic values.
+
+        try (Connection conn = DBUtils.getConnectionObject()) {                                              // Getting Connection "conn" object from DBUtils class and initialize it inside try-with-resource block. So that this "conn" object will be automatically close connection from database after method execution (no need to manually close).
+
+            PreparedStatement psmt = conn.prepareStatement(sqlQuery);                 // Creating PreparedStatement object for executing parameterized SQL query. PreparedStatement is used when query contains dynamic values (user input).
+            psmt.setString(1, user.getUserName());                      // Setting value of first parameter (?) in query with (user.userName). Index starts from 1 (not 0) in PreparedStatement.
+            psmt.setString(2, user.getEmail());                         // Setting value of second parameter (?) in query with (user.email).
+            psmt.setString(3, user.getPassword());                     // Setting value of third parameter (?) in query with (user.password).
+
+            int result = psmt.executeUpdate();                        // Execute Query using .executeUpdate() method and store rows-affected value into a result variable.
+
+            if (result > 0)                                          // If result > 0, it means user is successfully added into database, So that we return true
+                return true;
+            else                                                    // If result < 0, it means user is not added into database, So that we return false
+                return false;
+        }
+        catch (SQLException e) {
+            System.out.println("Exception: " + e.getMessage());
+            return false;                                           // We return false here because suppose if any exception occurs inside try block (e.g. user_name already exists or something else), then try block stop their execution and catch block started execution. So we treat it as user does not registtered (safe fallback) and return false here.
+        }
+    }
 }

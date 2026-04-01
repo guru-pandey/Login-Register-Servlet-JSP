@@ -38,7 +38,7 @@ public class LoginServlet extends HttpServlet {
 
             out.println("<h1 style='color:red;' align=\"center\"> Wrong credentials, Please try again </h1>");         // Write main error message before include().
             RequestDispatcher rd = request.getRequestDispatcher("login.jsp");                                   // Get RequestDispatcher object for login.jsp inside same application.
-            rd.include(request, response);                                                                          // include() executes login.jsp. Its output is appended to current response. Control returns back to this Filter class after execution. URL does not change. Only one request-response cycle happens.
+            rd.include(request, response);                                                                          // include() executes login.jsp. Its output is appended to current response. Control returns back to this Servlet class after execution. URL does not change. Only one request-response cycle happens.
 
         }
     }

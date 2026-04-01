@@ -10,4 +10,5 @@ public interface UserDao {
 
     boolean isValidUser(String userName, String password);                     // Method declaration to check whether user exists in database or not with given username and password. This method will be implemented in UserDaoImplementation class. Return type is boolean: true  -> if user exists (valid user), false -> if user does not exist (invalid user). This method is generally used in Login functionality to validate user credentials.
 
+    boolean addUser(User user);                                          // Method declaration to add new user in Database. This method will be implemented in UserDaoImplementation class. Return type is boolean: true  -> if user successfully registered or added in database, false -> if user did not register.
 }
